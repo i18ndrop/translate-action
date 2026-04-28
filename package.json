@@ -1,0 +1,21 @@
+{
+  "name": "i18ndrop-translate-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action to translate i18n files with i18nDrop",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.ts -o dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@actions/core": "^1.10.0",
+    "@actions/exec": "^1.1.1",
+    "@actions/github": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vercel/ncc": "^0.38.0",
+    "typescript": "^5.6.0"
+  }
+}

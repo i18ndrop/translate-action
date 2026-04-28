@@ -1,0 +1,43 @@
+name: 'i18nDrop Translate'
+description: 'Translate your i18n files with AI. Placeholder-safe, QA-checked, 20+ languages.'
+author: 'i18nDrop'
+branding:
+  icon: 'globe'
+  color: 'blue'
+
+inputs:
+  api_key:
+    description: 'Your i18nDrop API key (get one at https://i18ndrop.com)'
+    required: true
+  source:
+    description: 'Path to the source i18n file (e.g., src/locales/en.json)'
+    required: true
+  source_lang:
+    description: 'Source language code'
+    required: false
+    default: 'en'
+  targets:
+    description: 'Comma-separated target language codes (e.g., ja,ko,zh)'
+    required: true
+  mode:
+    description: 'Output mode: "commit" (push to branch) or "pr" (create pull request)'
+    required: false
+    default: 'commit'
+  output_dir:
+    description: 'Output directory for translated files (defaults to same dir as source)'
+    required: false
+    default: ''
+  commit_message:
+    description: 'Custom commit message'
+    required: false
+    default: 'chore(i18n): update translations via i18nDrop'
+
+outputs:
+  translated_files:
+    description: 'Comma-separated list of translated file paths'
+  warnings:
+    description: 'JSON array of QA warnings, if any'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
